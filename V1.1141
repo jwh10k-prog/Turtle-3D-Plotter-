@@ -1,0 +1,211 @@
+#PATTERNS:
+
+#This is the first pattern that I tried and it's very simple. (draws a cube)
+cubeP = [[500, 500, 1],
+          [-500, 500, 1],
+          [-500, -500, 1],
+          [500, -500, 1], #defines the points in 3D space of the cube pattern
+          [500, 500, 3],
+          [-500, 500, 3],
+          [-500, -500, 3],
+          [500, -500, 3]]
+
+cubeL = [[0,1],
+         [1,2],
+         [2,3],
+         [3,0],
+         [0,4],
+         [1,5], #defines where each line should go between the points in the cube pattern 
+         [2,6],
+         [3,7],
+         [4,5],
+         [5,6],
+         [6,7],
+         [7,4]]
+
+#This one was to test how well the lines are drawn and it turned out pretty good. (draws a square-based pyramid)
+trongP = [[-250,-100, 1],
+          [250, -100, 1],
+          [250,-100, 3],  #defines the points in 3D space of the trong pattern
+          [-250, -100, 3],
+          [0,300,2]]
+
+trongL = [[0,1],
+          [1,2],
+          [2,3],
+          [3,0],
+          [0,4], #defines where each line should go between the points in the trong pattern
+          [1,4],
+          [2,4],
+          [3,4]]
+
+#rhomb: variation on cube, recomended by my friend. (draws a rhombus prism)
+rhombP = [[1000, 500, 1],
+          [-500, 500, 1],
+          [-1000, -500, 1],
+          [500, -500, 1],
+          [1000, 500, 3], #defines the points in 3D space of the rhomb pattern
+          [-500, 500, 3],
+          [-1000, -500, 3],
+          [500, -500, 3]]
+
+rhombL = [[0,1],
+         [1,2],
+         [2,3],
+         [3,0],
+         [0,4],
+         [1,5], #defines where each line should go between the points in the rhomb pattern
+         [2,6],
+         [3,7],
+         [4,5],
+         [5,6],
+         [6,7],
+         [7,4]]
+
+#tessa: Test for depth with floats, would probably look better with some sort of prespective shift. (attempts to draw a 3D shadow of a 4D cube/ tesseract)
+tessaP = [[500, 500, 1],
+          [-500, 500, 1],
+          [-500, -500, 1],
+          [500, -500, 1],
+          [500, 500, 3],
+          [-500, 500, 3],
+          [-500, -500, 3],
+          [500, -500, 3],
+          [250, 250, 1.5],  #defines the points in 3D space of the tessa pattern
+          [-250, 250, 1.5],
+          [-250, -250, 1.5],
+          [250, -250, 1.5],
+          [250, 250, 2.5],
+          [-250, 250, 2.5],
+          [-250, -250, 2.5],
+          [250, -250, 2.5]]
+
+tessaL = [[0,1],
+         [1,2],
+         [2,3],
+         [3,0],
+         [0,4],
+         [1,5],
+         [2,6],
+         [3,7],
+         [4,5],
+         [5,6],
+         [6,7],
+         [7,4],
+         [0,8],
+         [1,9],
+         [2,10],
+         [3,11],
+         [4,12],  #defines where each line should go between the points in the tessa pattern(LOADS OF LINES!)
+         [5,13],
+         [6,14],
+         [7,15],
+         [8,9],
+         [9,10],
+         [10,11],
+         [11,8],
+         [8,12],
+         [9,13],
+         [10,14],
+         [11,15],
+         [12,13],
+         [13,14],
+         [14,15],
+         [15,12]]
+
+#this one just completes the set. (draws a tetrahedron)
+tetraP = [[-250,-100,1],
+         [250,-100,1],
+         [0,-100,3],
+         [0,300,2]]
+
+tetraL = [[0,1],
+          [0,2],
+          [1,2],
+          [1,3],
+          [2,3],
+          [3,0]]
+
+###############################################################################################
+#SETUP:
+
+import turtle #imports turtle
+import math #imports math
+import sys #imports sys
+
+
+t = turtle.Turtle()
+screen = turtle.Screen() #turtle setup
+screen.setup(1920, 1000)
+t.speed (0)
+
+###############################################################################################
+#VARIABLES:
+
+#AVALIABLE PATTERNS:
+#cube
+#trong
+#rhomb
+#tessa
+#tetra
+pattern = ("tetra") #enter patterns here
+
+colour = ("black") #enter colour here
+speed = (5) #enter speed here
+
+###############################################################################################
+#PREPERATIONS:
+
+if pattern == "cube":
+    patternP = cubeP
+    patternL = cubeL
+elif pattern == "trong":
+    patternP = trongP
+    patternL = trongL
+elif pattern == "rhomb": #applies input pattern to the line and point specific patterns
+    patternP = rhombP
+    patternL = rhombL
+elif pattern == "tessa":
+    patternP = tessaP
+    patternL = tessaL
+elif pattern == "tetra":
+    patternP = tetraP
+    patternL = tetraL
+else:
+    print ("That's not a valid pattern")
+
+t.pencolor (colour) #changes colour to whatever you put you little scoundrel
+
+screen.title (pattern) #changes screen name depending on selected pattern
+
+t.speed(speed) #changes speed for some reason
+
+###############################################################################################
+#CODE:
+
+try: #tries
+    for i in range(len(patternL)): #begins drawing loop
+        plootxP1 = patternP[(patternL[i][0])][0] / ((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (x)
+        plootyP1 = patternP[(patternL[i][0])][1] / ((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (y)
+
+        plootxP2 = patternP[(patternL[i][1])][0] / ((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (x)
+        plootyP2 = patternP[(patternL[i][1])][1] / ((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (y)
+
+        t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #changes pen size based on distance
+
+        t.penup()
+        t.setpos(plootxP1, plootyP1) #moves pen to the first point in the line
+        t.forward(1) #draws the first point in the line
+        t.pensize(1) #decreases pen size before line is drawn
+        t.pendown()
+        t.setpos(plootxP2, plootyP2) #draws line (moves to the second point)
+        t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #increases pen size back to before line
+        t.forward(1) #draws the second point in the line
+        t.penup()
+
+    t.hideturtle() #does nothing
+
+    turtle.done() #the turtle is done
+
+except NameError: #ends program if user is being annoying and not entering a valid pattern (ㆆ_ㆆ)
+    sys.exit
