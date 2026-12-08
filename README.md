@@ -1,0 +1,4 @@
+-Ignore the old versions
+-This is for python obviously
+-I'm bad at github
+-bye
