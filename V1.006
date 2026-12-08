@@ -1,0 +1,30 @@
+import turtle
+import math
+
+
+t = turtle.Turtle()
+screen = turtle.Screen()
+screen.setup(1920, 1000)
+t.pensize(20)
+
+coords = [[500, 500, 0],
+          [-500, 500, 0],
+          [-500, -500, 0],
+          [500, -500, 0],
+          [500, 500, 10],
+          [-500, 500, 10],
+          [-500, -500, 10],
+          [500, -500, 10],]
+
+for i in range(8):
+    plootx = coords[i][0] / math.ceil((coords [i][2] + 1) / 2) / 2
+    plooty = coords[i][1] / math.ceil((coords [i][2] + 1) / 2) / 2
+
+    t.penup()
+    t.setpos(plootx, plooty)
+    t.pendown()
+    t.forward(1)
+    t.backward(1)
+    t.penup()
+
+t.hideturtle()
