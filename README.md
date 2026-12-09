@@ -17,7 +17,7 @@ If you want actual instructions for whatever reason, here you go:
 
 -run program
 
--adding new files is instructed in the code itself
+-adding new patterns is instructed in the code itself
 
 -the comments say most of this anyway
 
