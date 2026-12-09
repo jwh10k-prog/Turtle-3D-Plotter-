@@ -29,19 +29,25 @@ cubeL = [[0,1], #defines where each line should go between the points in the cub
          [6,7],
          [7,4]]
 
-distanceP = [[500, 500, 1], #defines the points in 3D space of the distance pattern
-            [500, 500, 2],
-            [500, 500, 3],
-            [500, 500, 4]]
+trongP = [[-250,-100, 1], #defines the points in 3D space of the trongle pattern
+          [250, -100, 1],
+          [250,-100, 3],
+          [-250, -100, 3],
+          [0,300,2]]
 
-distanceL = [[0,1], #defines where each line should go between the points in the distance pattern
-             [1,2],
-             [2,3]]
+trongL = [[0,1], #defines where each line should go between the points in the trongle pattern
+          [1,2],
+          [2,3],
+          [3,0],
+          [0,4],
+          [1,4],
+          [2,4],
+          [3,4]]
 
 colour = ("black") #enter colour here
 speed = (5) #enter speed here
-patternP = (cubeP) #enter patterns here
-patternL = (cubeL)
+patternP = (trongP) #enter patterns here
+patternL = (trongL)
 
 t.pencolor (colour) #changes colour to whatever you put you little scoundrel
 for i in range(len(patternL)): #begins drawing loop
