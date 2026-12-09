@@ -1,14 +1,51 @@
 #PATTERNS:
 
+###############################################################################################
+'''
+how to make a new pattern:
+
+1) make 2 new lists: patternNameP and patternNameL.
+
+2) inside the first list (P), make a set of lists containing the coordinates for each point in your pattern:
+    -each list is one point.
+    -the first number is the x coordinate (with a range of -500 to 500)
+    -the second number is the y coordinate (with a range of -500 to 500)
+    -the third number is how far away from the screen it is (with a range of 1 to 5)
+
+3) inside the second list (L), make a set of lists containing the start and end points of each line in your pattern:
+    -the first number is the index of the first point in the line
+    -the last number is the index of the second point in the line.
+4) once the lists are created, add an elif to the end of the if statement in the preparations stage that changes patternP and patternL to your pattern.
+
+example:
+
+squareP = [[300,300,1],
+                [-300,300,1],
+                [-300,-300,1],
+                [300,-300,1]]
+
+squareL = [[0,1],
+                [1,2],
+                [2,3],
+                [3,0]]
+
+(this draws a square)
+
+notes:
+-if a large dot is not drawn any of the points, try switching the first and last points in the line around.
+-all lists start at zero, not one.
+'''
+###############################################################################################
+
 #This is the first pattern that I tried and it's very simple. (draws a cube)
-cubeP = [[500, 500, 1],
-          [-500, 500, 1],
-          [-500, -500, 1],
-          [500, -500, 1], #defines the points in 3D space of the cube pattern
-          [500, 500, 3],
-          [-500, 500, 3],
-          [-500, -500, 3],
-          [500, -500, 3]]
+cubeP = [[300, 300, 1],
+          [-300, 300, 1],
+          [-300, -300, 1],
+          [300, -300, 1], #defines the points in 3D space of the cube pattern
+          [300, 300, 3],
+          [-300, 300, 3],
+          [-300, -300, 3],
+          [300, -300, 3]]
 
 cubeL = [[0,1],
          [1,2],
@@ -40,14 +77,14 @@ trongL = [[0,1],
           [3,4]]
 
 #rhomb: variation on cube, recomended by my friend. (draws a rhombus prism)
-rhombP = [[1000, 500, 1],
-          [-500, 500, 1],
-          [-1000, -500, 1],
-          [500, -500, 1],
-          [1000, 500, 3], #defines the points in 3D space of the rhomb pattern
-          [-500, 500, 3],
-          [-1000, -500, 3],
-          [500, -500, 3]]
+rhombP = [[600, 300, 1],
+          [-300, 300, 1],
+          [-600, -300, 1],
+          [300, -300, 1],
+          [600, 300, 3], #defines the points in 3D space of the rhomb pattern
+          [-300, 300, 3],
+          [-600, -300, 3],
+          [300, -300, 3]]
 
 rhombL = [[0,1],
          [1,2],
@@ -63,22 +100,22 @@ rhombL = [[0,1],
          [7,4]]
 
 #tessa: Test for depth with floats, would probably look better with some sort of prespective shift. (attempts to draw a 3D shadow of a 4D cube/ tesseract)
-tessaP = [[500, 500, 1],
-          [-500, 500, 1],
-          [-500, -500, 1],
-          [500, -500, 1],
-          [500, 500, 3],
-          [-500, 500, 3],
-          [-500, -500, 3],
-          [500, -500, 3],
-          [250, 250, 1.5],  #defines the points in 3D space of the tessa pattern
-          [-250, 250, 1.5],
-          [-250, -250, 1.5],
-          [250, -250, 1.5],
-          [250, 250, 2.5],
-          [-250, 250, 2.5],
-          [-250, -250, 2.5],
-          [250, -250, 2.5]]
+tessaP = [[300, 300, 1],
+          [-300, 300, 1],
+          [-300, -300, 1],
+          [300, -300, 1],
+          [300, 300, 3],
+          [-300, 300, 3],
+          [-300, -300, 3],
+          [300, -300, 3],
+          [150, 150, 1.5],  #defines the points in 3D space of the tessa pattern
+          [-150, 150, 1.5],
+          [-150, -150, 1.5],
+          [150, -150, 1.5],
+          [150, 150, 2.5],
+          [-150, 150, 2.5],
+          [-150, -150, 2.5],
+          [150, -150, 2.5]]
 
 tessaL = [[0,1],
          [1,2],
@@ -142,16 +179,16 @@ t.speed (0)
 ###############################################################################################
 #VARIABLES:
 
-colour = ("black") #enter colour here
-speed = (5) #enter speed here
-
-#AVALIABLE PATTERNS:
+#AVAILABLE PATTERNS:
 #cube
 #trong
 #rhomb
 #tessa
 #tetra
-pattern = ("tetra") #enter patterns here
+pattern = ("trong") #enter patterns here
+
+colour = ("black") #enter pen colour here
+speed = (5) #enter speed here
 
 ###############################################################################################
 #PREPERATIONS:
@@ -174,9 +211,16 @@ elif pattern == "tetra":
 else:
     print ("That's not a valid pattern")
 
+for depthmaxexceed in range (len(patternP)):
+    if patternP[depthmaxexceed][2] > 5:
+        print (f"Depth maximum exceeded by point {depthmaxexceed}") 
+        sys.exit()
+
 t.pencolor (colour) #changes colour to whatever you put you little scoundrel
 
 screen.title (pattern) #changes screen name depending on selected pattern
+
+t.speed(speed) #changes speed for some reason
 
 ###############################################################################################
 #CODE:
@@ -200,11 +244,10 @@ try: #tries
         t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #increases pen size back to before line
         t.forward(1) #draws the second point in the line
         t.penup()
-        t.speed(speed) #changes speed for some reason
 
     t.hideturtle() #does nothing
 
     turtle.done() #the turtle is done
 
 except NameError: #ends program if user is being annoying and not entering a valid pattern (ㆆ_ㆆ)
-    sys.exit
+    sys.exit()
