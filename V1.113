@@ -113,6 +113,18 @@ tessaL = [[0,1],
          [14,15],
          [15,12]]
 
+#this one just completes the set. (draws a tetrahedron)
+tetraP = [[-250,-100,1],
+         [250,-100,1],
+         [0,-100,3],
+         [0,300,2]]
+
+tetraL = [[0,1],
+          [0,2],
+          [1,2],
+          [1,3],
+          [2,3],
+          [3,0]]
 
 ###############################################################################################
 #SETUP:
@@ -126,7 +138,6 @@ t = turtle.Turtle()
 screen = turtle.Screen() #turtle setup
 screen.setup(1920, 1000)
 t.speed (0)
-userIsAnnoying = True
 
 ###############################################################################################
 #VARIABLES:
@@ -139,7 +150,8 @@ speed = (5) #enter speed here
 #trong
 #rhomb
 #tessa
-pattern = ("tessa") #enter patterns here
+#tetra
+pattern = ("tetra") #enter patterns here
 
 ###############################################################################################
 #CODE:
@@ -147,50 +159,47 @@ pattern = ("tessa") #enter patterns here
 if pattern == "cube":
     patternP = cubeP
     patternL = cubeL
-    userIsAnnoying = False
 elif pattern == "trong":
     patternP = trongP
     patternL = trongL
-    userIsAnnoying = False
-elif pattern == "rhomb":
+elif pattern == "rhomb": #applies input pattern to the line and point specific patterns
     patternP = rhombP
     patternL = rhombL
-    userIsAnnoying = False
 elif pattern == "tessa":
     patternP = tessaP
     patternL = tessaL
-    userIsAnnoying = False
+elif pattern == "tetra":
+    patternP = tetraP
+    patternL = tetraL
 else:
-    userIsAnnoying = True
-
-while userIsAnnoying == True:
     print ("That's not a valid pattern")
-    userIsAnnoying = False
-    sys.exit
-
-    
 
 t.pencolor (colour) #changes colour to whatever you put you little scoundrel
-for i in range(len(patternL)): #begins drawing loop
-    plootxP1 = patternP[(patternL[i][0])][0] / ((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (x)
-    plootyP1 = patternP[(patternL[i][0])][1] / ((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (y)
 
-    plootxP2 = patternP[(patternL[i][1])][0] / ((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (x)
-    plootyP2 = patternP[(patternL[i][1])][1] / ((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (y)
+try: #tries
+    for i in range(len(patternL)): #begins drawing loop
+        plootxP1 = patternP[(patternL[i][0])][0] / ((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (x)
+        plootyP1 = patternP[(patternL[i][0])][1] / ((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (y)
 
-    t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #changes pen size based on distance
+        plootxP2 = patternP[(patternL[i][1])][0] / ((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (x)
+        plootyP2 = patternP[(patternL[i][1])][1] / ((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (y)
 
-    t.penup()
-    t.setpos(plootxP1, plootyP1) #moves pen to the first point in the line
-    t.forward(1) #draws the first point in the line
-    t.pensize(1) #decreases pen size before line is drawn
-    t.pendown()
-    t.setpos(plootxP2, plootyP2) #draws line (moves to the second point)
-    t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #increases pen size back to before line
-    t.forward(1) #draws the second point in the line
-    t.penup()
-    t.speed(speed) #changes speed for some reason
+        t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #changes pen size based on distance
 
-t.hideturtle() #does nothing
+        t.penup()
+        t.setpos(plootxP1, plootyP1) #moves pen to the first point in the line
+        t.forward(1) #draws the first point in the line
+        t.pensize(1) #decreases pen size before line is drawn
+        t.pendown()
+        t.setpos(plootxP2, plootyP2) #draws line (moves to the second point)
+        t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #increases pen size back to before line
+        t.forward(1) #draws the second point in the line
+        t.penup()
+        t.speed(speed) #changes speed for some reason
 
-turtle.done() #the turtle is done
+    t.hideturtle() #does nothing
+
+    turtle.done() #the turtle is done
+
+except NameError: #ends program if user is being annoying and not entering a valid pattern (ㆆ_ㆆ)
+    sys.exit
