@@ -1,13 +1,13 @@
-import turtle
-import math
+import turtle #imports turtle
+import math #imports math
 
 
 t = turtle.Turtle()
-screen = turtle.Screen()
+screen = turtle.Screen() #turtle setup
 screen.setup(1920, 1000)
 t.speed (0)
 
-cube = [[500, 500, 1],
+cubeP = [[500, 500, 1], #defines the points in 3D space of the cube pattern
           [-500, 500, 1],
           [-500, -500, 1],
           [500, -500, 1],
@@ -16,31 +16,54 @@ cube = [[500, 500, 1],
           [-500, -500, 3],
           [500, -500, 3]]
 
-distance = [[500, 500, 1],
+cubeL = [[0,1], #defines where each line should go between the points in the cube pattern
+         [1,2],
+         [2,3],
+         [3,0],
+         [0,4],
+         [1,5],
+         [2,6],
+         [3,7],
+         [4,5],
+         [5,6],
+         [6,7],
+         [7,4]]
+
+distanceP = [[500, 500, 1], #defines the points in 3D space of the distance pattern
             [500, 500, 2],
             [500, 500, 3],
-            [500, 500, 4],
-            [500, 500, 5],
-            [500, 500, 6],
-            [500, 500, 7],
-            [500, 500, 8]]
+            [500, 500, 4]]
 
-pattern = distance
+distanceL = [[0,1], #defines where each line should go between the points in the distance pattern
+             [1,2],
+             [2,3]]
 
-for i in range(len(pattern)):
-    plootx = pattern[i][0] / math.ceil((pattern [i][2] + 1) / 2) / 2
-    plooty = pattern[i][1] / math.ceil((pattern [i][2] + 1) / 2) / 2
+colour = ("black") #enter colour here
+speed = (5) #enter speed here
+patternP = (cubeP) #enter patterns here
+patternL = (cubeL)
 
-    t.pensize (15 - (pattern[i][2]))
+t.pencolor (colour) #changes colour to whatever you put you little scoundrel
+for i in range(len(patternL)): #begins drawing loop
+    plootxP1 = patternP[(patternL[i][0])][0] / math.ceil((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (x)
+    plootyP1 = patternP[(patternL[i][0])][1] / math.ceil((patternP [(patternL[i][0])][2] + 1) / 2) / 2  #maps the first 3D point in the line onto the screen (y)
+
+    plootxP2 = patternP[(patternL[i][1])][0] / math.ceil((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (x)
+    plootyP2 = patternP[(patternL[i][1])][1] / math.ceil((patternP [(patternL[i][1])][2] + 1) / 2) / 2  #maps the second 3D point in the line onto the screen (y)
+
+    t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #changes pen size based on distance
 
     t.penup()
-    t.setpos(plootx, plooty)
+    t.setpos(plootxP1, plootyP1) #moves pen to the first point in the line
+    t.forward(1) #draws the first point in the line
+    t.pensize(1) #decreases pen size before line is drawn
     t.pendown()
-    t.forward(1)
-    t.backward(1)
+    t.setpos(plootxP2, plootyP2) #draws line (moves to the second point)
+    t.pensize (20 - (patternP[patternL[i][1]][2] * 3)) #increases pen size back to before line
+    t.forward(1) #draws the second point in the line
     t.penup()
-    t.speed(5)
+    t.speed(speed) #changes speed for some reason
 
-t.hideturtle()
+t.hideturtle() #does nothing
 
-turtle.done()
+turtle.done() #the turtle is done
