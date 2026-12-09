@@ -154,7 +154,7 @@ speed = (5) #enter speed here
 pattern = ("tetra") #enter patterns here
 
 ###############################################################################################
-#CODE:
+#PREPERATIONS:
 
 if pattern == "cube":
     patternP = cubeP
@@ -175,6 +175,11 @@ else:
     print ("That's not a valid pattern")
 
 t.pencolor (colour) #changes colour to whatever you put you little scoundrel
+
+screen.title (pattern) #changes screen name depending on selected pattern
+
+###############################################################################################
+#CODE:
 
 try: #tries
     for i in range(len(patternL)): #begins drawing loop
