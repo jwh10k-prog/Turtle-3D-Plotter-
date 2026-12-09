@@ -119,12 +119,14 @@ tessaL = [[0,1],
 
 import turtle #imports turtle
 import math #imports math
+import sys #imports sys
 
 
 t = turtle.Turtle()
 screen = turtle.Screen() #turtle setup
 screen.setup(1920, 1000)
 t.speed (0)
+userIsAnnoying = True
 
 ###############################################################################################
 #VARIABLES:
@@ -137,10 +139,36 @@ speed = (5) #enter speed here
 #trong
 #rhomb
 #tessa
-patternP = (tessaP) #enter patterns here
-patternL = (tessaL)
+pattern = ("tessa") #enter patterns here
+
 ###############################################################################################
 #CODE:
+
+if pattern == "cube":
+    patternP = cubeP
+    patternL = cubeL
+    userIsAnnoying = False
+elif pattern == "trong":
+    patternP = trongP
+    patternL = trongL
+    userIsAnnoying = False
+elif pattern == "rhomb":
+    patternP = rhombP
+    patternL = rhombL
+    userIsAnnoying = False
+elif pattern == "tessa":
+    patternP = tessaP
+    patternL = tessaL
+    userIsAnnoying = False
+else:
+    userIsAnnoying = True
+
+while userIsAnnoying == True:
+    print ("That's not a valid pattern")
+    userIsAnnoying = False
+    sys.exit
+
+    
 
 t.pencolor (colour) #changes colour to whatever you put you little scoundrel
 for i in range(len(patternL)): #begins drawing loop
