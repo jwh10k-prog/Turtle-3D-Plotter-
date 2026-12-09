@@ -5,7 +5,7 @@ import math
 t = turtle.Turtle()
 screen = turtle.Screen()
 screen.setup(1920, 1000)
-t.penup()
+t.pensize(20)
 
 coords = [[500, 500, 0],
           [-500, 500, 0],
