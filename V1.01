@@ -1,0 +1,46 @@
+import turtle
+import math
+
+
+t = turtle.Turtle()
+screen = turtle.Screen()
+screen.setup(1920, 1000)
+t.speed (0)
+
+cube = [[500, 500, 1],
+          [-500, 500, 1],
+          [-500, -500, 1],
+          [500, -500, 1],
+          [500, 500, 3],
+          [-500, 500, 3],
+          [-500, -500, 3],
+          [500, -500, 3]]
+
+distance = [[500, 500, 1],
+            [500, 500, 2],
+            [500, 500, 3],
+            [500, 500, 4],
+            [500, 500, 5],
+            [500, 500, 6],
+            [500, 500, 7],
+            [500, 500, 8]]
+
+pattern = distance
+
+for i in range(len(pattern)):
+    plootx = pattern[i][0] / math.ceil((pattern [i][2] + 1) / 2) / 2
+    plooty = pattern[i][1] / math.ceil((pattern [i][2] + 1) / 2) / 2
+
+    t.pensize (15 - (pattern[i][2]))
+
+    t.penup()
+    t.setpos(plootx, plooty)
+    t.pendown()
+    t.forward(1)
+    t.backward(1)
+    t.penup()
+    t.speed(5)
+
+t.hideturtle()
+
+turtle.done()
