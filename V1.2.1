@@ -61,13 +61,13 @@ cubeL = [[0,1],
          [7,4]]
 
 #This one was to test how well the lines are drawn and it turned out pretty good. (draws a square-based pyramid)
-trongP = [[-250,-100, 1],
+pyramidP = [[-250,-100, 1],
           [250, -100, 1],
           [250,-100, 3],
           [-250, -100, 3],
           [0,300,2]]
 
-trongL = [[0,1],
+pyramidL = [[0,1],
           [1,2],
           [2,3],
           [3,0],
@@ -76,8 +76,8 @@ trongL = [[0,1],
           [2,4],
           [3,4]]
 
-#rhomb: variation on cube, recomended by my friend. (draws a rhombus prism)
-rhombP = [[600, 300, 1],
+#variation on cube, recomended by my friend. (draws a rhombus prism)
+rhombusP = [[600, 300, 1],
           [-300, 300, 1],
           [-600, -300, 1],
           [300, -300, 1],
@@ -86,7 +86,7 @@ rhombP = [[600, 300, 1],
           [-600, -300, 3],
           [300, -300, 3]]
 
-rhombL = [[0,1],
+rhombusL = [[0,1],
          [1,2],
          [2,3],
          [3,0],
@@ -99,8 +99,8 @@ rhombL = [[0,1],
          [6,7],
          [7,4]]
 
-#tessa: Test for depth with floats, would probably look better with some sort of prespective shift. (attempts to draw a 3D shadow of a 4D cube/ tesseract)
-tessaP = [[300, 300, 1],
+#Test for depth with floats, would probably look better with some sort of prespective shift. (attempts to draw a 3D shadow of a 4D cube/ tesseract)
+tesseractP = [[300, 300, 1],
           [-300, 300, 1],
           [-300, -300, 1],
           [300, -300, 1],
@@ -117,7 +117,7 @@ tessaP = [[300, 300, 1],
           [-150, -150, 2.5],
           [150, -150, 2.5]]
 
-tessaL = [[0,1],
+tesseractL = [[0,1],
          [1,2],
          [2,3],
          [3,0],
@@ -151,12 +151,12 @@ tessaL = [[0,1],
          [15,12]]
 
 #this one just completes the set. (draws a tetrahedron)
-tetraP = [[-250,-100,1],
+tetrahedronP = [[-250,-100,1],
          [250,-100,1],
          [0,-100,3],
          [0,300,2]]
 
-tetraL = [[0,1],
+tetrahedronL = [[0,1],
           [0,2],
           [1,2],
           [1,3],
@@ -170,33 +170,34 @@ import turtle #imports turtle
 import math #imports math
 import sys #imports sys
 import time #imports time
+turtle.listen
 
 ###############################################################################################
 #INPUTS:
 
 print ("AVAILABLE PATTERNS:")
 print ("-Cube")
-print ("-Trong")
-print ("-Rhomb")
-print ("-Tessa")
-print ("-Tetra")
+print ("-Pyramid")
+print ("-Rhombus")
+print ("-Tesseract")
+print ("-Tetrahedron")
 print ("Enter pattern:")
 pattern = input().lower()
 if pattern == "cube":
     patternP = cubeP
     patternL = cubeL
-elif pattern == "trong":
-    patternP = trongP
-    patternL = trongL
-elif pattern == "rhomb": #applies input pattern to the line and point specific patterns
-    patternP = rhombP
-    patternL = rhombL
-elif pattern == "tessa":
-    patternP = tessaP
-    patternL = tessaL
-elif pattern == "tetra":
-    patternP = tetraP
-    patternL = tetraL
+elif pattern == "pyramid":
+    patternP = pyramidP
+    patternL = pyramidL
+elif pattern == "rhombus": #applies input pattern to the line and point specific patterns
+    patternP = rhombusP
+    patternL = rhombusL
+elif pattern == "tesseract":
+    patternP = tesseractP
+    patternL = tesseractL
+elif pattern == "tetrahedron":
+    patternP = tetrahedronP
+    patternL = tetrahedronL
 else:
     print ("Invalid pattern entered")
     sys.exit()
@@ -275,7 +276,7 @@ try:
 except NameError:
     sys.exit()
 
-screen.title (f"{pattern}, {function}") #changes screen name depending on selected pattern
+screen.title (f"{function} {pattern}, {penColour} on {backgroundColour}") #changes screen name depending on selected pattern
 
 try:
     t.pencolor (penColour)
@@ -289,7 +290,7 @@ except turtle.TurtleGraphicsError():
     print ("Invalid background colour entered")
     sys.exit()
 
-screen.setup(1920, 1000)
+screen.setup(1920, 1000) #opens screen
 
 ###############################################################################################
 #CODE:
@@ -599,3 +600,5 @@ elif function == "spinning" and axis == "z":
     zspinning()
 
 t.hideturtle()
+
+turtle.onkey (sys.exit(), esc) 
